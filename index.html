@@ -1,0 +1,486 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ôn tập Toán 12 – Học kỳ I</title><style>*{box-sizing:border-box}body{margin:0;background:#f2f7fc;color:#19324b;font:17px/1.55 Arial,sans-serif}header{background:#1769b2;color:white;text-align:center;padding:20px 12px}h1{font-size:clamp(22px,4vw,32px);margin:8px}main{max-width:900px;margin:auto;padding:16px}section,article{background:white;border:1px solid #bad4ee;border-radius:10px;padding:18px;margin:12px 0}button,select{font:inherit;border:1px solid #aacbea;border-radius:6px;padding:10px;background:white;color:#19324b;cursor:pointer}button:hover{background:#e8f2fc}button:focus-visible{outline:3px solid #175ca0}button.primary{background:#1769b2;color:white}button.option{display:block;width:100%;text-align:left;margin:8px 0}button.good{background:#d9f1df;border-color:#278447}button.bad{background:#ffe0e0;border-color:#b83030}.feedback{padding:10px;background:#eef5fb;border-radius:6px}#stats{position:sticky;top:0;background:#e0efff;padding:12px;z-index:1;border-radius:7px}progress{width:100%;height:12px}.actions{display:flex;flex-wrap:wrap;gap:8px}footer{text-align:center;padding:20px;font-size:14px}h2{font-size:21px}small{display:block}</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},startup:{typeset:false}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" id="mathjax"></script></head><body><header>TRUNG TÂM GDNN – GDTX BẮC BÌNH<h1>ÔN TẬP CUỐI HỌC KỲ I – TOÁN 12</h1>Kết nối tri thức • Năm học 2026–2027 • Mức cơ bản</header><main><section><label for="topic"><b>Chọn bài luyện tập</b></label><br><select id="topic"></select><p>Em hãy chọn đáp án. Nếu chưa biết, bấm Gợi ý. Có thể thử lại cho đến khi đúng.</p><div class="actions"><button id="start" class="primary">Bắt đầu / Làm lại</button><button id="wrong">Luyện câu chưa đúng</button><button id="shuffle">Đảo câu và đáp án</button></div></section><div id="stats" aria-live="polite"></div><div id="quiz"></div><button id="result" class="primary">Xem kết quả</button><section id="summary" hidden aria-live="polite"></section></main><footer>Ngân hàng câu hỏi cơ bản • Không phải đề kiểm tra chính thức</footer><script>
+const topics=['Tất cả 10 bài','Tính đơn điệu và cực trị','Giá trị lớn nhất và nhỏ nhất','Đường tiệm cận','Khảo sát và vẽ đồ thị','Ứng dụng đạo hàm thực tiễn','Vectơ trong không gian','Hệ trục tọa độ','Phép toán vectơ','Khoảng biến thiên và khoảng tứ phân vị','Phương sai và độ lệch chuẩn'];
+const raw=[
+  [
+    1,
+    "Đạo hàm của \\(y=x^2\\) là",
+    [
+      "\\(2x\\)",
+      "x",
+      "2",
+      "\\(x^2\\)"
+    ],
+    "Dùng \\((x^n)^{\\prime}=nx^{n-1}\\).",
+    "Bước 1: Dùng công thức \\((x^n)^{\\prime}=nx^{n-1}\\).\nBước 2: Thay \\(n=2\\), được \\(y^{\\prime}=2x\\)."
+  ],
+  [
+    1,
+    "Hàm số \\(y=3x+1\\) có đạo hàm bằng",
+    [
+      "3",
+      "1",
+      "\\(3x\\)",
+      "0"
+    ],
+    "Đạo hàm của ax + b bằng a.",
+    "Bước 1: Đạo hàm của \\(3x\\) bằng 3.\nBước 2: Đạo hàm của hằng số 1 bằng 0. Vậy \\(y^{\\prime}=3\\)."
+  ],
+  [
+    1,
+    "Nếu \\(f^{\\prime}(x)>0\\) trên khoảng I thì hàm số",
+    [
+      "Đồng biến trên I",
+      "Nghịch biến trên I",
+      "Không đổi",
+      "Luôn âm"
+    ],
+    "Xét dấu đạo hàm.",
+    "Nhớ quy tắc: Nếu \\(f^{\\prime}(x)>0\\) với mọi \\(x\\in I\\), hàm số đồng biến trên khoảng \\(I\\)."
+  ],
+  [
+    1,
+    "Hàm số \\(y=x^2\\) đạt cực tiểu tại x bằng",
+    [
+      "0",
+      "1",
+      "−1",
+      "2"
+    ],
+    "Tính \\(y^{\\prime}=2x\\), rồi xét dấu.",
+    "Bước 1: \\(y^{\\prime}=2x=0\\Rightarrow x=0\\).\nBước 2: Đạo hàm âm khi \\(x<0\\), dương khi \\(x>0\\). Vậy hàm số đạt cực tiểu tại \\(x=0\\)."
+  ],
+  [
+    2,
+    "Giá trị lớn nhất của \\(y=x\\) trên [1; 3] là",
+    [
+      "3",
+      "1",
+      "2",
+      "0"
+    ],
+    "Hàm số đồng biến.",
+    "Hàm số \\(y=x\\) tăng trên đoạn \\([1;3]\\). Giá trị lớn nhất ở đầu mút phải: \\(f(3)=3\\)."
+  ],
+  [
+    2,
+    "Giá trị nhỏ nhất của \\(y=x^2\\) trên [−1; 2] là",
+    [
+      "0",
+      "1",
+      "4",
+      "−1"
+    ],
+    "Bình phương luôn không âm.",
+    "Vì \\(x^2\\ge 0\\) với mọi số thực và \\(0\\in[-1;2]\\), nên giá trị nhỏ nhất là \\(f(0)=0\\)."
+  ],
+  [
+    2,
+    "Giá trị lớn nhất của \\(y=2x+1\\) trên [0; 2] là",
+    [
+      "5",
+      "1",
+      "3",
+      "4"
+    ],
+    "Thay hai đầu mút.",
+    "Bước 1: Hàm số đồng biến vì \\(y^{\\prime}=2>0\\).\nBước 2: Tại đầu mút phải, \\(f(2)=2\\cdot2+1=5\\)."
+  ],
+  [
+    2,
+    "Giá trị nhỏ nhất của \\(y=-x\\) trên [0; 4] là",
+    [
+      "−4",
+      "0",
+      "4",
+      "−2"
+    ],
+    "Hàm số nghịch biến.",
+    "Hàm số nghịch biến vì \\(y^{\\prime}=-1<0\\). Giá trị nhỏ nhất là \\(f(4)=-4\\)."
+  ],
+  [
+    3,
+    "Tiệm cận đứng của \\(y=\\frac{1}{x-2}\\) là",
+    [
+      "\\(x=2\\)",
+      "\\(y=2\\)",
+      "\\(x=0\\)",
+      "\\(y=0\\)"
+    ],
+    "Cho mẫu số bằng 0.",
+    "Bước 1: Mẫu bằng 0 khi \\(x=2\\), tử bằng 1.\nBước 2: \\(\\lim_{x\\to2^+}\\frac1{x-2}=+\\infty\\). Vậy tiệm cận đứng là \\(x=2\\)."
+  ],
+  [
+    3,
+    "Tiệm cận ngang của \\(y=\\frac1x\\) là",
+    [
+      "\\(y=0\\)",
+      "\\(x=0\\)",
+      "\\(y=1\\)",
+      "\\(x=1\\)"
+    ],
+    "Xét x tiến ra vô cực.",
+    "Khi \\(x\\to\\pm\\infty\\), ta có \\(\\frac1x\\to0\\). Vậy tiệm cận ngang là \\(y=0\\)."
+  ],
+  [
+    3,
+    "Tiệm cận ngang của \\(y=\\frac{2x+1}{x+3}\\) là",
+    [
+      "\\(y=2\\)",
+      "\\(y=3\\)",
+      "\\(x=-3\\)",
+      "\\(y=1\\)"
+    ],
+    "Chia hệ số bậc cao nhất.",
+    "Tử và mẫu cùng bậc 1. Chia hệ số của \\(x\\): \\(\\frac21=2\\). Vậy tiệm cận ngang là \\(y=2\\)."
+  ],
+  [
+    3,
+    "Tiệm cận đứng của \\(y=\\frac{x+1}{x-3}\\) là",
+    [
+      "\\(x=3\\)",
+      "\\(x=-1\\)",
+      "\\(y=3\\)",
+      "\\(y=1\\)"
+    ],
+    "Mẫu bằng 0, tử khác 0.",
+    "Mẫu bằng 0 tại \\(x=3\\), tử bằng 4. Khi \\(x\\to3^+\\), hàm số tiến tới \\(+\\infty\\). Vậy tiệm cận đứng là \\(x=3\\)."
+  ],
+  [
+    4,
+    "Đồ thị \\(y=x^3\\) đi qua điểm nào?",
+    [
+      "(1; 1)",
+      "(1; 3)",
+      "(0; 1)",
+      "(2; 4)"
+    ],
+    "Thay hoành độ vào hàm số.",
+    "Thay \\(x=1\\) vào hàm số: \\(y=1^3=1\\). Vậy điểm \\((1;1)\\) thuộc đồ thị."
+  ],
+  [
+    4,
+    "Đồ thị \\(y=x^3-1\\) cắt trục Oy tại điểm",
+    [
+      "(0; −1)",
+      "(1; 0)",
+      "(0; 1)",
+      "(−1; 0)"
+    ],
+    "Trên Oy, x = 0.",
+    "Trên trục \\(Oy\\), hoành độ bằng 0. Thay vào: \\(y=0^3-1=-1\\). Giao điểm là \\((0;-1)\\)."
+  ],
+  [
+    4,
+    "Tập xác định của \\(y=x^3-3x\\) là",
+    [
+      "\\(\\mathbb R\\)",
+      "\\([0;+\\infty)\\)",
+      "\\(\\mathbb R\\setminus\\{0\\}\\)",
+      "\\((0;+\\infty)\\)"
+    ],
+    "Hàm đa thức xác định với mọi số thực.",
+    "Hàm số là đa thức nên xác định với mọi số thực. Tập xác định là \\(\\mathbb R\\)."
+  ],
+  [
+    4,
+    "Đồ thị \\(y=\\frac{x+1}{x-1}\\) không có điểm nào với hoành độ",
+    [
+      "1",
+      "0",
+      "2",
+      "−1"
+    ],
+    "Mẫu số phải khác 0.",
+    "Điều kiện: \\(x-1\ne0\\), tức \\(x\ne1\\). Vì vậy đồ thị không có điểm nào có hoành độ 1."
+  ],
+  [
+    5,
+    "Vật chuyển động theo chiều dương, quãng đường \\(s(t)=t^2\\) (m). Vận tốc tại t=2 giây là",
+    [
+      "4 m/s",
+      "2 m/s",
+      "8 m/s",
+      "1 m/s"
+    ],
+    "Vận tốc \\(v(t)=s^{\\prime}(t)\\).",
+    "Bước 1: \\(v(t)=s^{\\prime}(t)=2t\\).\nBước 2: \\(v(2)=2\\cdot2=4\\,\\mathrm{m/s}\\)."
+  ],
+  [
+    5,
+    "Lợi nhuận \\(P(x)=-x^2+6x\\), với x không âm, đạt lớn nhất tại x bằng",
+    [
+      "3",
+      "6",
+      "0",
+      "2"
+    ],
+    "Giải \\(P^{\\prime}(x)=0\\).",
+    "Bước 1: \\(P^{\\prime}(x)=-2x+6=0\\Rightarrow x=3\\).\nBước 2: \\(P(x)=9-(x-3)^2\\le9\\). Vậy lợi nhuận lớn nhất tại \\(x=3\\)."
+  ],
+  [
+    5,
+    "Quãng đường \\(s(t)=5t\\) (m), với t tính bằng giây. Vận tốc là",
+    [
+      "5 m/s",
+      "t m/s",
+      "0 m/s",
+      "10 m/s"
+    ],
+    "Lấy đạo hàm theo t.",
+    "Vận tốc là đạo hàm của quãng đường trong bài này: \\(v(t)=s^{\\prime}(t)=5\\,\\mathrm{m/s}\\)."
+  ],
+  [
+    5,
+    "Hình chữ nhật có hai cạnh x và \\(10-x\\) (m). Diện tích lớn nhất là",
+    [
+      "\\(25\\,\\mathrm{m}^2\\)",
+      "\\(10\\,\\mathrm{m}^2\\)",
+      "\\(20\\,\\mathrm{m}^2\\)",
+      "\\(50\\,\\mathrm{m}^2\\)"
+    ],
+    "Viết diện tích \\(S(x)=x(10-x)\\), với \\(0<x<10\\).",
+    "Bước 1: \\(S(x)=x(10-x)=25-(x-5)^2\\), với \\(0<x<10\\).\nBước 2: Vì bình phương không âm nên \\(S(x)\\le25\\). Dấu bằng tại \\(x=5\\). Diện tích lớn nhất là \\(25\\,\\mathrm{m}^2\\)."
+  ],
+  [
+    6,
+    "Cho hai điểm A và B phân biệt. Vectơ \\(\\overrightarrow{AB}\\) và vectơ \\(\\overrightarrow{BA}\\) có quan hệ",
+    [
+      "Đối nhau",
+      "Bằng nhau với A khác B",
+      "Vuông góc",
+      "Cùng hướng với A khác B"
+    ],
+    "Đổi điểm đầu và điểm cuối.",
+    "Hai vectơ có cùng độ dài và ngược hướng khi hai điểm khác nhau: \\(\\overrightarrow{BA}=-\\overrightarrow{AB}\\)."
+  ],
+  [
+    6,
+    "Trong tam giác \\(\\overrightarrow{AB}\\)C, \\(\\overrightarrow{AB}+\\overrightarrow{BC}\\) bằng vectơ",
+    [
+      "\\(\\overrightarrow{AC}\\)",
+      "\\(\\overrightarrow{CA}\\)",
+      "\\(\\overrightarrow{BA}\\)",
+      "\\(\\overrightarrow{CB}\\)"
+    ],
+    "Quy tắc ba điểm.",
+    "Theo quy tắc ba điểm, đi từ A đến B rồi từ B đến C tương đương đi từ A đến C: \\(\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}\\)."
+  ],
+  [
+    6,
+    "Vectơ \\(\\overrightarrow{AA}\\) là",
+    [
+      "Vectơ không",
+      "Vectơ đơn vị",
+      "Vectơ \\(\\overrightarrow{AB}\\)",
+      "Vectơ có độ dài 1"
+    ],
+    "Điểm đầu trùng điểm cuối.",
+    "Điểm đầu và điểm cuối trùng nhau nên \\(\\overrightarrow{AA}=\\vec 0\\), có độ dài bằng 0."
+  ],
+  [
+    6,
+    "Trong hình hộp \\(ABCD.A^{\\prime}B^{\\prime}C^{\\prime}D^{\\prime}\\), vectơ \\(\\overrightarrow{AA^{\\prime}}\\) bằng",
+    [
+      "\\(\\overrightarrow{BB^{\\prime}}\\)",
+      "\\(\\overrightarrow{B^{\\prime}B}\\)",
+      "\\(\\overrightarrow{A^{\\prime}A}\\)",
+      "\\(\\overrightarrow{AB}\\)"
+    ],
+    "Các cạnh bên song song, cùng hướng và cùng độ dài.",
+    "Hai cạnh bên cùng hướng và cùng độ dài nên \\(\\overrightarrow{AA^{\\prime}}=\\overrightarrow{BB^{\\prime}}\\)."
+  ],
+  [
+    7,
+    "Tọa độ gốc O trong không gian là",
+    [
+      "(0;0;0)",
+      "(1;0;0)",
+      "(0;1;0)",
+      "(0;0;1)"
+    ],
+    "Gốc tọa độ có ba thành phần bằng 0.",
+    "Gốc tọa độ là giao của ba trục nên \\(O(0;0;0)\\)."
+  ],
+  [
+    7,
+    "Điểm A(2;3;4) có tung độ là",
+    [
+      "3",
+      "2",
+      "4",
+      "0"
+    ],
+    "Tung độ là thành phần thứ hai.",
+    "Tọa độ viết theo thứ tự \\((x;y;z)\\). Số thứ hai của \\(A(2;3;4)\\) là 3."
+  ],
+  [
+    7,
+    "Điểm nào nằm trên trục Oz?",
+    [
+      "(0;0;5)",
+      "(5;0;0)",
+      "(0;5;0)",
+      "(1;1;5)"
+    ],
+    "Trên Oz thì x=y=0.",
+    "Điểm trên trục \\(Oz\\) có \\(x=y=0\\). Vì vậy \\((0;0;5)\\) thuộc trục này."
+  ],
+  [
+    7,
+    "Vectơ đơn vị theo chiều dương của trục Ox có tọa độ",
+    [
+      "(1;0;0)",
+      "(0;1;0)",
+      "(0;0;1)",
+      "(1;1;1)"
+    ],
+    "Ox ứng với thành phần đầu tiên.",
+    "Vectơ đơn vị theo chiều dương của trục \\(Ox\\) là \\(\\vec i=(1;0;0)\\)."
+  ],
+  [
+    8,
+    "A(1;2;3), B(3;4;5). Tọa độ vectơ \\(\\overrightarrow{AB}\\) là",
+    [
+      "(2;2;2)",
+      "(4;6;8)",
+      "(−2;−2;−2)",
+      "(1;2;3)"
+    ],
+    "Lấy B trừ A theo từng tọa độ.",
+    "Bước 1: Lấy tọa độ điểm cuối B trừ tọa độ điểm đầu A.\nBước 2: \\(\\overrightarrow{AB}=(3-1;4-2;5-3)=(2;2;2)\\)."
+  ],
+  [
+    8,
+    "\\(\\vec u=(1;2;3)\\), \\(\\vec v=(2;1;0)\\). Tọa độ \\(\\vec u+\\vec v\\) là",
+    [
+      "(3;3;3)",
+      "(−1;1;3)",
+      "(2;2;0)",
+      "(1;1;3)"
+    ],
+    "Cộng từng thành phần.",
+    "Cộng các thành phần tương ứng: \\(\\vec u+\\vec v=(1+2;2+1;3+0)=(3;3;3)\\)."
+  ],
+  [
+    8,
+    "Độ dài vectơ \\(\\vec u=(3;4;0)\\) là",
+    [
+      "5",
+      "7",
+      "25",
+      "4"
+    ],
+    "Dùng căn bậc hai của tổng bình phương.",
+    "Áp dụng công thức độ dài: \\(|\\vec u|=\\sqrt{3^2+4^2+0^2}=\\sqrt{25}=5\\)."
+  ],
+  [
+    8,
+    "Tích vô hướng của \\(\\vec u=(1;2;0)\\), \\(\\vec v=(2;1;0)\\) là",
+    [
+      "4",
+      "3",
+      "0",
+      "2"
+    ],
+    "Nhân từng thành phần tương ứng rồi cộng.",
+    "Nhân các thành phần tương ứng rồi cộng: \\(\\vec u\\cdot\\vec v=1\\cdot2+2\\cdot1+0\\cdot0=4\\)."
+  ],
+  [
+    9,
+    "Mẫu ghép nhóm có các nhóm [0;5), [5;10), [10;15), đều có tần số dương. Khoảng biến thiên là",
+    [
+      "15",
+      "10",
+      "5",
+      "0"
+    ],
+    "Cận trên nhóm cuối trừ cận dưới nhóm đầu.",
+    "Lấy cận trên nhóm cuối trừ cận dưới nhóm đầu: \\(R=15-0=15\\)."
+  ],
+  [
+    9,
+    "Nếu \\(Q_1=3\\) và \\(Q_3=9\\) thì khoảng tứ phân vị bằng",
+    [
+      "6",
+      "12",
+      "3",
+      "9"
+    ],
+    "\\(\\Delta_Q=Q_3-Q_1\\).",
+    "Áp dụng \\(\\Delta_Q=Q_3-Q_1\\). Thay số: \\(\\Delta_Q=9-3=6\\)."
+  ],
+  [
+    9,
+    "Khoảng tứ phân vị đo độ phân tán của phần nào?",
+    [
+      "Khoảng 50% dữ liệu ở giữa",
+      "Chỉ giá trị lớn nhất",
+      "Chỉ giá trị nhỏ nhất",
+      "Chỉ giá trị trung bình"
+    ],
+    "Xét từ \\(Q_1\\) đến \\(Q_3\\).",
+    "Khoảng từ tứ phân vị thứ nhất \\(Q_1\\) đến tứ phân vị thứ ba \\(Q_3\\) mô tả độ phân tán của khoảng 50% dữ liệu ở giữa."
+  ],
+  [
+    9,
+    "Các nhóm [10;20), [20;30), [30;40) đều có tần số dương. Khoảng biến thiên là",
+    [
+      "30",
+      "40",
+      "20",
+      "10"
+    ],
+    "Lấy 40 trừ 10.",
+    "Áp dụng công thức khoảng biến thiên của mẫu ghép nhóm: \\(R=40-10=30\\)."
+  ],
+  [
+    10,
+    "Nếu phương sai bằng 9 thì độ lệch chuẩn bằng",
+    [
+      "3",
+      "9",
+      "81",
+      "4,5"
+    ],
+    "Độ lệch chuẩn là căn bậc hai của phương sai.",
+    "Độ lệch chuẩn là căn bậc hai của phương sai: \\(s=\\sqrt{s^2}=\\sqrt9=3\\)."
+  ],
+  [
+    10,
+    "Nếu độ lệch chuẩn bằng 2 thì phương sai bằng",
+    [
+      "4",
+      "2",
+      "1",
+      "8"
+    ],
+    "Bình phương độ lệch chuẩn.",
+    "Phương sai bằng bình phương độ lệch chuẩn: \\(s^2=2^2=4\\)."
+  ],
+  [
+    10,
+    "Giá trị đại diện của nhóm [10;20) là",
+    [
+      "15",
+      "10",
+      "20",
+      "30"
+    ],
+    "Lấy trung bình hai đầu mút.",
+    "Giá trị đại diện bằng trung điểm hai đầu mút: \\(\\frac{10+20}{2}=15\\)."
+  ],
+  [
+    10,
+    "Hai nhóm [0;2), [2;4) có tần số cùng bằng 1. Phương sai mẫu ghép nhóm là",
+    [
+      "1",
+      "2",
+      "4",
+      "0"
+    ],
+    "Giá trị đại diện là 1 và 3, trung bình bằng 2.",
+    "Bước 1: Hai giá trị đại diện là 1 và 3. Trung bình \\(\\overline x=\\frac{1+3}{2}=2\\).\nBước 2: \\(s^2=\\frac{(1-2)^2+(3-2)^2}{2}=1\\)."
+  ]
+];
+const bank=raw.map((r,i)=>({id:i,t:r[0],q:r[1],opts:r[2],correct:r[2][0],hint:r[3],sol:r[4]}));const $=id=>document.getElementById(id);let answers={},hints={},active=[],orders={};const key='ontap12-v2';function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}topics.forEach((t,i)=>{let o=document.createElement('option');o.value=i;o.textContent=i?'Bài '+i+' – '+t:t;$('topic').append(o)});function save(){try{localStorage.setItem(key,JSON.stringify({answers,hints,active,orders,topic:$('topic').value}))}catch(e){}}function start(clear=true,mix=false,wrong=false){let t=Number($('topic').value);let list=bank.filter(q=>!t||q.t===t);if(wrong)list=list.filter(q=>answers[q.id]!==q.correct);if(!list.length){alert('Em đã làm đúng tất cả câu trong phạm vi này!');return}active=shuffle(list.map(q=>q.id));if(!mix)active.sort((a,b)=>a-b);for(let id of active){if(clear){delete answers[id];delete hints[id]}orders[id]=shuffle(bank[id].opts)}$('summary').hidden=true;render();save()}function stats(){let done=active.filter(id=>answers[id]!==undefined).length,correct=active.filter(id=>answers[id]===bank[id].correct).length;$('stats').innerHTML='Đã làm '+done+'/'+active.length+' • Đúng hiện tại '+correct+' • Điểm luyện tập '+(active.length?10*correct/active.length:0).toFixed(1).replace('.',',')+'/10 <progress max="'+Math.max(1,active.length)+'" value="'+done+'"></progress>'}let mathQueue=Promise.resolve(), mathPending=false;function typeset(){if(!mathPending&&window.MathJax?.typesetPromise){mathPending=true;mathQueue=mathQueue.catch(()=>{}).then(()=>{mathPending=false;return MathJax.typesetPromise([$('quiz')])}).catch(()=>{});}}document.getElementById('mathjax').addEventListener('load',()=>MathJax.startup.promise.then(typeset));function render(){const root=$('quiz');if(window.MathJax?.typesetClear)MathJax.typesetClear([root]);root.replaceChildren();active.forEach((id,i)=>{const q=bank[id],a=document.createElement('article');let h=document.createElement('h2');h.textContent='Câu '+(i+1)+'. '+q.q;a.append(h);let buttons=[];let f=document.createElement('div');f.className='feedback';f.setAttribute('aria-live','polite');function refresh(){if(window.MathJax?.typesetClear)MathJax.typesetClear([f]);buttons.forEach(b=>{b.className='option'+(answers[id]===b.dataset.value?(answers[id]===q.correct?' good':' bad'):'');b.setAttribute('aria-pressed',String(answers[id]===b.dataset.value))});f.textContent=(hints[id]?'Gợi ý: '+q.hint+'\n':'')+(answers[id]===undefined?'':answers[id]===q.correct?'Chính xác! '+q.sol:'Chưa đúng. Hãy thử lại hoặc xem gợi ý.');f.style.whiteSpace='pre-line';f.hidden=!f.textContent;typeset()} (orders[id]||q.opts).forEach((v,j)=>{let b=document.createElement('button');b.dataset.value=v;b.textContent='ABCD'[j]+'. '+v;b.onclick=()=>{answers[id]=v;refresh();stats();save();$('summary').hidden=true};buttons.push(b);a.append(b)});let b=document.createElement('button');b.textContent='Gợi ý công thức';b.onclick=()=>{hints[id]=!hints[id];refresh();save()};a.append(b,f);refresh();root.append(a)});stats();typeset()}$('start').onclick=()=>start();$('topic').onchange=()=>start(false);$('shuffle').onclick=()=>start(false,true);$('wrong').onclick=()=>start(false,false,true);$('result').onclick=()=>{let n=active.filter(id=>answers[id]===bank[id].correct).length;$('summary').hidden=false;$('summary').textContent='Kết quả luyện tập: '+n+'/'+active.length+' câu đúng. Điểm hiện tại: '+(10*n/active.length).toFixed(1).replace('.',',')+'/10. Em có thể luyện lại các câu chưa đúng.';$('summary').scrollIntoView({block:'nearest'})};try{let s=JSON.parse(localStorage.getItem(key));if(s&&Array.isArray(s.active)&&s.active.length&&s.active.every(id=>Number.isInteger(id)&&bank[id])){answers=s.answers||{};hints=s.hints||{};active=s.active;orders=s.orders||{};$('topic').value=s.topic||'0';render()}else start(false)}catch(e){start(false)}
+</script></body></html>
